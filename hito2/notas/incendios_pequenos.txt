@@ -1,0 +1,199 @@
+INCENDIOS PEQUEÑOS QUE NO CRECEN: ¿HAY QUE CONSIDERARLOS?
+==========================================================
+
+Respuesta corta: sí, pero en el papel que les corresponde.
+Son la mayoría: el 54 % de los eventos tiene una sola detección, y los
+eventos de 1-2 focos son casi todo el 47 % de focos "sin clasificar"
+(notebook incendios_forestales.ipynb).
+
+
+1. QUÉ SON
+----------
+Un evento de 1-2 focos puede ser:
+- Un incendio que empezó y no creció: lo apagaron rápido (en Chile la
+  mayoría se combate en sus primeras horas) o el clima no ayudó.
+- Una quema agrícola pequeña.
+- Ruido: una detección falsa o un resto de fuente industrial que la
+  limpieza no eliminó.
+
+Además, MODIS ve poco de los incendios chicos: pasa unas 4 veces al día y
+no ve a través de las nubes. Muchos ni siquiera quedan registrados, así que
+su conteo no es confiable.
+
+
+2. SEGÚN LA PREGUNTA
+--------------------
+- P1, superficie quemada: da casi igual. Aportan poca área; el total lo
+  dominan unos pocos incendios grandes, y ya están incluidos en MCD64A1.
+- P3, riesgo de fuego: sí, pero aparte. Marcan dónde y cuándo hay
+  igniciones, que depende sobre todo de la actividad humana. Por eso, al
+  mezclarlos, "el lugar domina".
+- Incendios forestales: no como positivos. Ya quedaron fuera de la
+  categoría forestal, y es correcto.
+
+
+3. SU USO MÁS VALIOSO: SEPARAR IGNICIÓN DE PROPAGACIÓN
+------------------------------------------------------
+Un incendio grande necesita dos cosas: que alguien o algo lo encienda, y que
+el clima le permita crecer. Los incendios pequeños son exactamente los casos
+de ignición sin propagación, así que son el grupo de comparación ideal.
+
+Modelo en dos etapas:
+  Etapa 1 - Ignición: ¿dónde y cuándo empieza un fuego?
+            Pesan el lugar, la época y la presión humana; el clima pesa poco.
+  Etapa 2 - Crecimiento: dado que empezó, ¿crece o no?
+            Se compara cada evento grande con todos los pequeños, usando el
+            clima del día y del lugar de inicio.
+
+Si la hipótesis del hito 1 es correcta, el clima debería pesar mucho más en
+la etapa 2 que en la 1.
+
+Pista en los datos: cuando hay fuego, el clima sí se correlaciona con cuánto
+se quema (Spearman ~0,2 con T máx y humedad). La etapa 2 lo convertiría en
+un modelo.
+
+
+4. PARA NO METER RUIDO
+----------------------
+- En el análisis de crecimiento, exigir mayor confidence a los eventos de
+  una sola detección (por ejemplo >= 50).
+- Descartar los eventos en píxeles con focos casi todos los años.
+
+
+5. PROPUESTA (PENDIENTE)
+------------------------
+Agregar al notebook incendios_forestales.ipynb una sección
+"ignición vs crecimiento":
+- Unidad: cada evento (~51 mil), con el clima completo del píxel y el día de
+  inicio, sacado de pixel_dia.
+- Objetivo: "creció" (por ejemplo, >= 10 km² o >= 3 días) vs "no creció".
+- Método: misma partición temporal (entrenar <= 2018, probar 2019-2026);
+  comparar cuánto aporta el clima frente al lugar y la época, igual que en
+  la sección 2 de ese notebook.
+- Se corre en un par de minutos y no hay que tocar los otros notebooks.
+
+
+6. ¿SIRVEN PARA LA CLASIFICACIÓN DE INCENDIOS?
+-----------------------------------------------
+Sí, pero no con el método que usamos para clasificar los eventos grandes.
+
+Por qué quedaron fuera del clustering de tipos (eventos con >= 3 detecciones):
+los tipos se definen por la forma del evento (duración, fracción de
+detecciones nocturnas, área). Con 1-2 detecciones esas variables casi no
+tienen información:
+- duración: casi siempre 1 día;
+- fracción nocturna: solo 0, 0,5 o 1;
+- área: 1 o 2 celdas.
+Si se incluyeran (son el 54 % de los eventos), K-Means armaría grupos
+artificiales con esos valores exactos y diluiría los tipos reales. No es que
+no sean incendios: con esas variables no se pueden distinguir entre sí.
+
+Cómo sí se pueden usar para clasificar:
+
+  Opción 1 - Como categoría propia: "ignición que no creció" (RECOMENDADA).
+    Es una clase válida y es la del modelo de dos etapas (sección 3).
+    Responde: ¿qué diferencia a un fuego que se queda chico de uno que crece?
+
+  Opción 2 - Clasificarlos con variables de contexto.
+    Aunque no tengan forma, sí tienen: mes, hora de la detección, lugar,
+    clima del día, potencia del foco (FRP) y si en ese píxel hay fuego todos
+    los años. Por ejemplo:
+    - probable quema: de día, en otoño, humedad normal, píxel que se quema
+      todos los años;
+    - posible incendio incipiente: en verano, con calor y aire seco, píxel
+      sin fuego habitual.
+    Método: entrenar un clasificador con los eventos grandes ya tipados
+    (quema vs forestal) usando SOLO esas variables de contexto, y aplicarlo
+    a los pequeños.
+    Limitación: un evento pequeño nunca puede ser "incendio grande", porque
+    no creció. Se predice a qué se PARECE por su contexto, no qué es: sirve
+    como etiqueta probable, no como verdad.
+
+  Opción 3 - Excluirlos solo del objetivo forestal.
+    Ya está hecho y es correcto: no son incendios forestales en el sentido
+    de la pregunta.
+
+Resumen: no sirven para el clustering por forma, pero sí para clasificar con
+variables de contexto (opción 2) o como categoría propia (opción 1). Se
+recomienda la opción 1, porque se integra con el análisis de ignición vs
+crecimiento y no depende de suponer qué habría pasado si el fuego hubiera
+crecido.
+
+
+7. CLUSTERING DE TIPOS DE EVENTO: k, ARI Y ETIQUETA "FORESTAL"
+---------------------------------------------------------------
+Contexto: en incendios_forestales.ipynb los eventos (DBSCAN espacio-temporal)
+se clasifican con K-Means usando SOLO comportamiento del fuego:
+frac_noche, log_duracion, log_area. Se quitó la humedad (rh_min) porque los
+modelos después predicen la etiqueta con el clima: usarla en el clustering
+hacía la etiqueta "forestal" en parte circular ("forestal" = "aire seco").
+
+7.1 Lo que muestran los gráficos
+- No hay islas separadas: los tipos son zonas de un continuo.
+- Única separación REAL: arde de noche o no (frac_noche es bimodal).
+- El tamaño (duración, área) es un GRADIENTE continuo; "grande" es un corte.
+- Las variables son discretas (duración en días enteros, área en celdas
+  enteras, pocos valores de frac_noche): los puntos caen en líneas y hay
+  miles de eventos idénticos (1 día, 0 % nocturno, 3 celdas).
+
+7.2 ¿El ARI alto es artificial?
+En parte sí. El ARI mide si dos algoritmos cortan en el mismo lugar, no si
+hay grupos naturales. Con variables discretas, todos cortan en los mismos
+huecos (por ejemplo, entre 1 día y 2 días, donde no puede haber valores) y
+agrupan juntas las pilas de puntos idénticos.
+
+  k   silueta   ARI vs GMM   ARI vs Ward   qué separa
+  2   0,51      0,14         0,26          cada algoritmo corta distinto
+  3   0,53      0,49         0,54          día / noche / grandes
+  4   0,57      0,81         0,88          como k=3 + corte 1 día vs 2+ días
+
+Explicación propuesta (NO verificada): el ARI alto de k=4 viene del hueco
+artificial de la duración. Verificación pendiente: (a) agregar ruido a las
+variables discretas y recalcular el ARI; (b) comparar con datos "nulos"
+(cada columna desordenada por separado). Si el ARI baja con ruido o el nulo
+da parecido, el acuerdo no viene de grupos reales.
+Consecuencia: el ARI alto NO sirve para afirmar que hay 4 tipos naturales.
+Lo mismo aplica a la sección 6 del notebook principal.
+
+7.3 ¿k=3 mejora la clasificación?
+No se puede saber directamente: no hay una referencia de qué eventos son
+realmente incendios forestales. Se evalúa indirectamente con información
+que NO entró al clustering. La diferencia está en el grupo "grande", que
+pasa a ser "forestal":
+
+                           k=3      k=4
+  eventos en "grande"      2.017    700
+  área mediana             7 km²    14 km²
+  % en verano (dic-feb)    38 %     68 %
+
+Con k=3 el grupo "grande" es casi 3 veces más amplio y menos de verano:
+probablemente mezcla más quemas. Por esta pista independiente, k=4 da una
+etiqueta "forestal" más limpia (aunque su ARI alto sea en parte artificial:
+no hay 4 grupos naturales, pero el corte puede ser más ÚTIL).
+La decisión de fondo no es k sino dónde poner el umbral de "grande".
+
+Verificaciones independientes posibles:
+- Estación: % de verano del grupo forestal.
+- MCD64A1: % de eventos que dejan cicatriz de área quemada (±3 días).
+- CONAF, solo para validar: lista de incendios de magnitud (1985-2024) del
+  hito 1. Decisión del equipo (CONAF se descartó como fuente principal).
+
+7.4 ¿k=4 le facilita el trabajo a los modelos?
+Sí, una etiqueta más limpia reduce el ruido: los positivos "forestal" ya no
+incluyen quemas de otoño. Costo: menos ejemplos (~700 eventos vs ~2.000), lo
+que hace las métricas más inestables. Equilibrio entre pureza y cantidad.
+
+LO QUE NO HAY QUE HACER: elegir k según qué modelo da mejor AP. Eso es
+elegir la etiqueta para que el resultado se vea bien: métricas infladas y
+una conclusión que ya no se puede defender.
+
+Cómo hacerlo bien:
+1. Elegir la definición ANTES de entrenar, con criterios externos al
+   modelo (estación, MCD64A1, CONAF).
+2. Fijarla y entrenar.
+3. Reportar la otra definición como sensibilidad ("con k=3 el resultado es
+   X"). Si la conclusión se mantiene con ambas, es sólida.
+
+Estado: incendios_forestales.ipynb queda con k=4, sin ejecutar. Los textos
+de resultados de ese notebook todavía tienen números de la versión con
+humedad. El código de verificación (7.2 y 7.3) está en un notebook aparte.

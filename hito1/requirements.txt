@@ -1,0 +1,14 @@
+cdsapi
+pandas
+openpyxl
+xlrd
+scipy
+scikit-learn
+matplotlib
+jupyter
+nbformat
+nbconvert
+ipykernel
+earthengine-api
+xarray
+netcdf4
