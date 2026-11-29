@@ -2,3 +2,5 @@ __pycache__/
 .idea/
 .~lock*
 *.parquet
+!data/celdas_dia_hito3.parquet
+!data/mcd64a1_500m/*.parquet
