@@ -1,0 +1,80 @@
+2026-11-28 23:19:46,271 MCD12Q1 disponible 2001 a 2025 (25 años)
+2026-11-28 23:19:46,272 requesting 2001
+2026-11-28 23:19:51,732 done mcd12q1_2001.nc (cultivo 28029, mosaico 17921 subceldas)
+2026-11-28 23:19:51,733 requesting 2002
+2026-11-28 23:19:59,659 done mcd12q1_2002.nc (cultivo 28532, mosaico 12431 subceldas)
+2026-11-28 23:19:59,659 requesting 2003
+2026-11-28 23:20:06,362 done mcd12q1_2003.nc (cultivo 30923, mosaico 12007 subceldas)
+2026-11-28 23:20:06,362 requesting 2004
+2026-11-28 23:20:14,942 done mcd12q1_2004.nc (cultivo 31714, mosaico 12026 subceldas)
+2026-11-28 23:20:14,942 requesting 2005
+2026-11-28 23:20:23,385 done mcd12q1_2005.nc (cultivo 31458, mosaico 11334 subceldas)
+2026-11-28 23:20:23,386 requesting 2006
+2026-11-28 23:20:29,914 done mcd12q1_2006.nc (cultivo 30644, mosaico 11091 subceldas)
+2026-11-28 23:20:29,914 requesting 2007
+2026-11-28 23:20:35,376 done mcd12q1_2007.nc (cultivo 29304, mosaico 10539 subceldas)
+2026-11-28 23:20:35,376 requesting 2008
+2026-11-28 23:20:45,958 done mcd12q1_2008.nc (cultivo 32030, mosaico 9845 subceldas)
+2026-11-28 23:20:45,959 requesting 2009
+2026-11-28 23:20:50,850 done mcd12q1_2009.nc (cultivo 31634, mosaico 9547 subceldas)
+2026-11-28 23:20:50,851 requesting 2010
+2026-11-28 23:21:02,958 done mcd12q1_2010.nc (cultivo 31058, mosaico 9835 subceldas)
+2026-11-28 23:21:02,958 requesting 2011
+2026-11-28 23:21:10,956 done mcd12q1_2011.nc (cultivo 30860, mosaico 10499 subceldas)
+2026-11-28 23:21:10,957 requesting 2012
+2026-11-28 23:21:16,968 done mcd12q1_2012.nc (cultivo 30129, mosaico 11016 subceldas)
+2026-11-28 23:21:16,968 requesting 2013
+2026-11-28 23:21:21,773 done mcd12q1_2013.nc (cultivo 30409, mosaico 11458 subceldas)
+2026-11-28 23:21:21,773 requesting 2014
+2026-11-28 23:21:26,695 done mcd12q1_2014.nc (cultivo 32326, mosaico 11527 subceldas)
+2026-11-28 23:21:26,695 requesting 2015
+2026-11-28 23:21:34,738 done mcd12q1_2015.nc (cultivo 35964, mosaico 11140 subceldas)
+2026-11-28 23:21:34,738 requesting 2016
+2026-11-28 23:21:39,207 done mcd12q1_2016.nc (cultivo 35577, mosaico 11719 subceldas)
+2026-11-28 23:21:39,207 requesting 2017
+2026-11-28 23:21:47,546 done mcd12q1_2017.nc (cultivo 34347, mosaico 12212 subceldas)
+2026-11-28 23:21:47,546 requesting 2018
+2026-11-28 23:21:54,995 done mcd12q1_2018.nc (cultivo 31814, mosaico 12811 subceldas)
+2026-11-28 23:21:54,995 requesting 2019
+2026-11-28 23:22:02,529 done mcd12q1_2019.nc (cultivo 30871, mosaico 12149 subceldas)
+2026-11-28 23:22:02,529 requesting 2020
+2026-11-28 23:22:11,067 done mcd12q1_2020.nc (cultivo 31401, mosaico 11152 subceldas)
+2026-11-28 23:22:11,067 requesting 2021
+2026-11-28 23:22:15,225 done mcd12q1_2021.nc (cultivo 31738, mosaico 10892 subceldas)
+2026-11-28 23:22:15,225 requesting 2022
+2026-11-28 23:22:22,893 done mcd12q1_2022.nc (cultivo 32486, mosaico 10005 subceldas)
+2026-11-28 23:22:22,893 requesting 2023
+2026-11-28 23:22:27,853 done mcd12q1_2023.nc (cultivo 33419, mosaico 9743 subceldas)
+2026-11-28 23:22:27,853 requesting 2024
+2026-11-28 23:22:35,632 done mcd12q1_2024.nc (cultivo 33808, mosaico 10069 subceldas)
+2026-11-28 23:22:35,632 requesting 2025
+2026-11-28 23:22:42,350 done mcd12q1_2025.nc (cultivo 0, mosaico 0 subceldas)
+2026-11-28 23:22:42,350 ALL DONE
+2026-11-28 23:23:20,685 MCD12Q1 disponible 2001 a 2025 (25 años)
+2026-11-28 23:23:20,685 skip existing mcd12q1_2001.nc
+2026-11-28 23:23:20,686 skip existing mcd12q1_2002.nc
+2026-11-28 23:23:20,686 skip existing mcd12q1_2003.nc
+2026-11-28 23:23:20,686 skip existing mcd12q1_2004.nc
+2026-11-28 23:23:20,686 skip existing mcd12q1_2005.nc
+2026-11-28 23:23:20,687 skip existing mcd12q1_2006.nc
+2026-11-28 23:23:20,687 skip existing mcd12q1_2007.nc
+2026-11-28 23:23:20,687 skip existing mcd12q1_2008.nc
+2026-11-28 23:23:20,687 skip existing mcd12q1_2009.nc
+2026-11-28 23:23:20,687 skip existing mcd12q1_2010.nc
+2026-11-28 23:23:20,688 skip existing mcd12q1_2011.nc
+2026-11-28 23:23:20,688 skip existing mcd12q1_2012.nc
+2026-11-28 23:23:20,688 skip existing mcd12q1_2013.nc
+2026-11-28 23:23:20,688 skip existing mcd12q1_2014.nc
+2026-11-28 23:23:20,688 skip existing mcd12q1_2015.nc
+2026-11-28 23:23:20,689 skip existing mcd12q1_2016.nc
+2026-11-28 23:23:20,689 skip existing mcd12q1_2017.nc
+2026-11-28 23:23:20,689 skip existing mcd12q1_2018.nc
+2026-11-28 23:23:20,689 skip existing mcd12q1_2019.nc
+2026-11-28 23:23:20,689 skip existing mcd12q1_2020.nc
+2026-11-28 23:23:20,690 skip existing mcd12q1_2021.nc
+2026-11-28 23:23:20,690 skip existing mcd12q1_2022.nc
+2026-11-28 23:23:20,690 skip existing mcd12q1_2023.nc
+2026-11-28 23:23:20,690 skip existing mcd12q1_2024.nc
+2026-11-28 23:23:20,690 requesting 2025
+2026-11-28 23:23:24,989 2025 sin datos en la region, no se guarda
+2026-11-28 23:23:24,989 ALL DONE

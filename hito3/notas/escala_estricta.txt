@@ -1,0 +1,6 @@
+ESCALA ESTRICTA
+===============
+
+Forma de agrupar focos FIRMS en eventos: dos focos son del mismo evento si
+están a <= 1 km y <= 1 día uno del otro. La unión es encadenada: si A está
+cerca de B y B de C, los tres son del mismo evento aunque A y C estén lejos.
